@@ -40,6 +40,14 @@
     letter-spacing: 0;
     direction: ltr;
     unicode-bidi: isolate;
+    /* A math run must never break across lines: inside an Arabic paragraph the
+       RTL layout would put the tail of the run on the next line and it reads as
+       if the numbers belong to the wrong equation. Long runs scroll instead. */
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    vertical-align: bottom;
 }
 
 /* matrices */
