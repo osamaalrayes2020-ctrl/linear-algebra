@@ -1,5 +1,5 @@
 // Offline shell for the linear algebra study app.
-const CACHE = 'la-v2';
+const CACHE = 'la-v4';
 const SHELL = [
  "index.html",
  "app.js",
