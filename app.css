@@ -486,3 +486,274 @@
 .la-line.is-on { background: rgba(115, 168, 154, 0.14); color: var(--ds-ink); font-weight: 600; }
 .la-line-num { flex: 0 0 auto; width: 20px; color: var(--ds-ink-4); font-size: 11px; line-height: 24px; }
 .la-line.is-on .la-line-num { color: var(--ds-teal); }
+
+/* ==================================================================
+   Premium pass (Dec 19): emerald + gold on cream, big touch targets,
+   card-based chapters, bottom tab bar on phones.
+   ================================================================== */
+
+:root {
+    --ds-page: #fbf8f1;
+    --ds-card: #ffffff;
+    --ds-ink: #10201c;
+    --ds-ink-2: #4a5a54;
+    --ds-hairline: #e6dfd2;
+    --ds-teal: #0f5c49;
+    --la-emerald: #0f5c49;
+    --la-emerald-deep: #0a3d30;
+    --la-gold: #c19a3e;
+    --la-gold-soft: #f2e6c8;
+    --la-shadow: 0 10px 28px -18px rgba(16, 32, 28, 0.45);
+}
+
+body,
+.file-card,
+.la-main {
+    background: var(--ds-page);
+    color: var(--ds-ink);
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.la-main {
+    padding: 0 0 92px;
+}
+
+/* header: deep emerald panel with a gold hairline */
+.file-header,
+header {
+    position: relative;
+}
+
+.la-main header {
+    background: linear-gradient(160deg, var(--la-emerald-deep) 0%, var(--la-emerald) 100%);
+    color: #fff;
+    border-radius: 0 0 26px 26px;
+    padding: 26px 20px 26px;
+    margin: 0 -20px 18px;
+    box-shadow: 0 18px 40px -28px rgba(10, 61, 48, 0.9);
+}
+
+.la-main header::after {
+    content: '';
+    position: absolute;
+    inset-inline: 20px;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(193, 154, 62, 0.75), transparent);
+}
+
+.la-main header h1,
+.la-main header .file-title {
+    font-size: 26px;
+    line-height: 1.45;
+    color: #fff;
+    letter-spacing: 0;
+}
+
+.la-main header p,
+.la-main header .file-fact,
+.la-main header .file-intro {
+    color: rgba(255, 255, 255, 0.86) !important;
+    font-size: 15.5px;
+}
+
+/* groups become cards */
+.file-group {
+    background: var(--ds-card);
+    border: 1px solid var(--ds-hairline);
+    border-radius: 20px;
+    padding: 18px 16px;
+    margin: 0 0 14px;
+    box-shadow: var(--la-shadow);
+}
+
+.file-group-heading {
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--la-emerald-deep);
+}
+
+.file-group-label {
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    color: var(--la-gold);
+    font-weight: 700;
+}
+
+/* rows: taller, clearer separation */
+.file-row {
+    padding: 14px 0;
+    border-top: 1px solid var(--ds-hairline);
+    font-size: 16.5px;
+}
+
+.file-row-name {
+    font-weight: 600;
+    color: var(--ds-ink);
+}
+
+.file-row-detail {
+    color: var(--ds-ink-2);
+    font-size: 14.5px;
+    line-height: 1.7;
+}
+
+.file-row-value {
+    background: var(--la-gold-soft);
+    color: #6b4f13;
+    border-radius: 999px;
+    padding: 3px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* buttons */
+.file-button,
+.la-links .file-button {
+    min-height: 50px;
+    padding: 12px 20px;
+    border-radius: 15px;
+    font-size: 16.5px;
+    font-weight: 700;
+    background: linear-gradient(180deg, var(--la-emerald) 0%, var(--la-emerald-deep) 100%);
+    color: #fff;
+    border: 0;
+    box-shadow: 0 12px 24px -16px rgba(10, 61, 48, 0.95);
+}
+
+.file-button[data-variant='secondary'] {
+    background: #fff;
+    color: var(--la-emerald-deep);
+    border: 1.5px solid var(--la-emerald);
+    box-shadow: none;
+}
+
+.la-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+/* nav -> bottom tab bar on phones */
+@media (max-width: 700px) {
+    .file-nav.la-nav {
+        position: fixed;
+        inset-inline: 0;
+        bottom: 0;
+        z-index: 30;
+        display: flex;
+        justify-content: space-around;
+        gap: 0;
+        margin: 0;
+        padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+        background: rgba(255, 255, 255, 0.97);
+        backdrop-filter: blur(10px);
+        border-top: 1px solid var(--ds-hairline);
+        border-bottom: 0;
+    }
+
+    .file-nav.la-nav a {
+        flex: 1;
+        justify-content: center;
+        min-height: 52px;
+        font-size: 14.5px;
+        font-weight: 600;
+        color: var(--ds-ink-2);
+        border-radius: 12px;
+    }
+
+    .file-nav.la-nav a[aria-current='page'] {
+        color: var(--la-emerald-deep);
+        background: var(--la-gold-soft);
+        box-shadow: none;
+    }
+}
+
+/* answer choices: big, obvious */
+.la-choice {
+    min-height: 56px;
+    border-radius: 14px;
+    border: 1.5px solid var(--ds-hairline);
+    font-size: 16.5px;
+    padding: 12px 14px;
+    background: #fff;
+}
+
+.la-choice.is-picked {
+    border-color: var(--la-emerald);
+    background: #eef5f1;
+    box-shadow: inset 4px 0 0 var(--la-gold);
+}
+
+.la-choice-num {
+    background: var(--la-gold-soft);
+    color: #6b4f13;
+    border-radius: 9px;
+    width: 30px;
+    height: 30px;
+    font-weight: 700;
+}
+
+/* verdict + answer blocks */
+.la-verdict.is-ok {
+    background: #eef7f2;
+    border: 1px solid #bfe0cd;
+    border-radius: 16px;
+}
+
+.la-verdict.is-no {
+    background: #fdf0ee;
+    border: 1px solid #f0cdc7;
+    border-radius: 16px;
+}
+
+.la-panswer {
+    background: linear-gradient(180deg, #fbf6e8 0%, #f7efd8 100%);
+    border: 1px solid #e8d9b0;
+    border-radius: 16px;
+    font-weight: 700;
+    color: #4a3711;
+    padding: 14px 16px;
+}
+
+.la-q {
+    font-size: 17px;
+    line-height: 1.95;
+}
+
+.la-step-text {
+    font-size: 16px;
+    line-height: 1.85;
+}
+
+/* narration player */
+.la-narration {
+    border-radius: 18px;
+    border: 1px solid var(--ds-hairline);
+    background: #fff;
+    box-shadow: var(--la-shadow);
+}
+
+.la-line.is-on {
+    background: linear-gradient(90deg, rgba(193, 154, 62, 0.18), rgba(193, 154, 62, 0.06));
+    box-shadow: inset 3px 0 0 var(--la-gold);
+}
+
+/* play/primary buttons must read as the app's emerald, whatever variant the
+   design system hands them */
+.file-button:not([data-variant='secondary']),
+.la-narration .file-button,
+button.file-button {
+    background: linear-gradient(180deg, var(--la-emerald) 0%, var(--la-emerald-deep) 100%) !important;
+    color: #fff !important;
+    border: 0 !important;
+}
+
+.file-button[data-variant='secondary'] {
+    background: #fff !important;
+    color: var(--la-emerald-deep) !important;
+    border: 1.5px solid var(--la-emerald) !important;
+}
