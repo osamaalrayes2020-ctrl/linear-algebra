@@ -1,5 +1,5 @@
 // Offline shell for the linear algebra study app.
-const CACHE = 'la-v25';
+const CACHE = 'la-v26';
 const SHELL = [
  "index.html",
  "app.js",
@@ -19,12 +19,7 @@ const SHELL = [
  "audio/s17-2.mp3"
 ];
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE).then((cache) => Promise.all(SHELL.map((url) => fetch(new Request(url, { cache: 'reload' })).then((response) => {
-      if (!response || !response.ok) throw new Error('shell fetch failed: ' + url);
-      return cache.put(url, response);
-    })))).then(() => self.skipWaiting())
-  );
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (event) => {
   event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
